@@ -1,0 +1,69 @@
+{
+  "app": {
+    "title": "Newsletter Organizer",
+    "subtitle": "Priority Management"
+  },
+  "navigation": {
+    "inbox": "Inbox",
+    "totalEmails": "{{count}} emails"
+  },
+  "priority": {
+    "categories": "Priority Categories",
+    "high": "High Priority",
+    "medium": "Medium Priority", 
+    "low": "Low Priority",
+    "archive": "Archive",
+    "unassigned": "Unassigned",
+    "highDesc": "Urgent newsletters requiring immediate attention",
+    "mediumDesc": "Important but not time-sensitive",
+    "lowDesc": "General updates and non-critical content",
+    "archiveDesc": "Completed or outdated newsletters"
+  },
+  "actions": {
+    "quickActions": "Quick Actions",
+    "selectAll": "Select All",
+    "markAsRead": "Mark as Read",
+    "bulkArchive": "Bulk Archive",
+    "loadMore": "Load More Emails ({{count}} remaining)"
+  },
+  "search": {
+    "placeholder": "Search emails...",
+    "allPriorities": "All Priorities",
+    "allDates": "All Dates",
+    "today": "Today",
+    "thisWeek": "This Week",
+    "thisMonth": "This Month"
+  },
+  "email": {
+    "readTime": "{{time}} min read",
+    "timeAgo": {
+      "lessThanHour": "Less than an hour ago",
+      "hoursAgo": "{{count}} hours ago",
+      "oneDayAgo": "1 day ago",
+      "daysAgo": "{{count}} days ago"
+    }
+  },
+  "messages": {
+    "loading": "Loading emails...",
+    "noEmails": "No emails found",
+    "noEmailsDesc": "Try adjusting your search or filters",
+    "emptyInbox": "Your inbox is empty",
+    "loadError": "Failed to load emails. Please refresh the page and try again.",
+    "priorityUpdated": "Priority Updated",
+    "emailMoved": "Email moved to {{category}}",
+    "emailPrioritySet": "Email priority set to {{priority}}",
+    "success": "Success",
+    "markedAsRead": "{{count}} emails marked as read",
+    "archived": "{{count}} emails archived"
+  },
+  "onboarding": {
+    "welcome": "Welcome to Newsletter Organizer!",
+    "description": "Drag emails to priority categories on the left, or use the quick action buttons. Your changes are automatically saved.",
+    "gotIt": "Got it"
+  },
+  "language": {
+    "switch": "Language",
+    "english": "English",
+    "russian": "Русский"
+  }
+}

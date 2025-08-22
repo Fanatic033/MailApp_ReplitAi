@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack email management application built with React, Express.js, and PostgreSQL. The system allows users to view, organize, and prioritize newsletters through a drag-and-drop interface. It features a clean, modern UI built with shadcn/ui components and Tailwind CSS, with real-time email organization capabilities.
+This is a full-stack email management application built with React, Express.js, and PostgreSQL. The system allows users to view, organize, and prioritize newsletters through a drag-and-drop interface. It features a clean, modern UI built with shadcn/ui components and Tailwind CSS, with real-time email organization capabilities. The application supports internationalization (i18n) with English and Russian language options.
 
 ## User Preferences
 
@@ -38,6 +38,7 @@ Preferred communication style: Simple, everyday language.
 - **Search & Filter**: Real-time search with priority and date-based filtering
 - **Bulk Operations**: Multi-select functionality for batch updates
 - **Responsive Design**: Mobile-first approach with adaptive layouts
+- **Internationalization**: Multi-language support (English and Russian) with automatic language detection
 
 ### Development Setup
 - **Monorepo Structure**: Client, server, and shared code organization
@@ -57,6 +58,7 @@ Preferred communication style: Simple, everyday language.
 - **Tailwind CSS**: Utility-first CSS framework
 - **Lucide React**: Modern icon library
 - **Class Variance Authority**: Type-safe variant-based styling
+- **React i18next**: Complete internationalization framework for React
 
 ### Development & Build Tools
 - **Vite**: Fast build tool and development server

@@ -6,6 +6,7 @@ import { SearchBar } from "@/components/search-bar";
 import { EmailList } from "@/components/email-list";
 import { useEmails, useBulkUpdateEmails } from "@/hooks/use-emails";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Lightbulb, X } from "lucide-react";
 
@@ -19,6 +20,7 @@ export default function Home() {
   const { data: emails = [], isLoading, error } = useEmails();
   const bulkUpdate = useBulkUpdateEmails();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem("newsletter-organizer-onboarding");
@@ -55,8 +57,8 @@ export default function Home() {
     }, {
       onSuccess: () => {
         toast({
-          title: "Success",
-          description: `${selectedEmails.length} emails marked as read`,
+          title: t('messages.success'),
+          description: t('messages.markedAsRead', { count: selectedEmails.length }),
         });
         setSelectedEmails([]);
       },
@@ -72,8 +74,8 @@ export default function Home() {
     }, {
       onSuccess: () => {
         toast({
-          title: "Success",
-          description: `${selectedEmails.length} emails archived`,
+          title: t('messages.success'),
+          description: t('messages.archived', { count: selectedEmails.length }),
         });
         setSelectedEmails([]);
       },
@@ -90,7 +92,7 @@ export default function Home() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <Alert className="max-w-md">
           <AlertDescription>
-            Failed to load emails. Please refresh the page and try again.
+            {t('messages.loadError')}
           </AlertDescription>
         </Alert>
       </div>
@@ -136,17 +138,16 @@ export default function Home() {
             <div className="flex items-start space-x-2">
               <Lightbulb className="text-blue-200 mt-0.5 w-4 h-4 flex-shrink-0" />
               <div className="flex-1">
-                <h4 className="font-medium mb-1">Welcome to Newsletter Organizer!</h4>
+                <h4 className="font-medium mb-1">{t('onboarding.welcome')}</h4>
                 <p className="text-sm text-blue-100 mb-2">
-                  Drag emails to priority categories on the left, or use the quick action buttons. 
-                  Your changes are automatically saved.
+                  {t('onboarding.description')}
                 </p>
                 <button
                   onClick={dismissOnboarding}
                   className="text-xs text-blue-200 hover:text-white flex items-center"
                   data-testid="button-dismiss-onboarding"
                 >
-                  Got it <X className="w-3 h-3 ml-1" />
+                  {t('onboarding.gotIt')} <X className="w-3 h-3 ml-1" />
                 </button>
               </div>
             </div>

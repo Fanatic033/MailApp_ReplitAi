@@ -7,6 +7,7 @@ import { useDrag } from "react-dnd";
 import { ItemTypes, type DragItem } from "@/types/dnd";
 import { useUpdateEmailPriority } from "@/hooks/use-emails";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import type { Email } from "@shared/schema";
 
@@ -17,11 +18,11 @@ interface EmailCardProps {
 }
 
 const priorityConfig = {
-  high: { label: "High Priority", bgClass: "bg-red-100", textClass: "text-red-700" },
-  medium: { label: "Medium Priority", bgClass: "bg-amber-100", textClass: "text-amber-700" },
-  low: { label: "Low Priority", bgClass: "bg-emerald-100", textClass: "text-emerald-700" },
-  archive: { label: "Archived", bgClass: "bg-gray-100", textClass: "text-gray-700" },
-  unassigned: { label: "Unassigned", bgClass: "bg-slate-100", textClass: "text-slate-600" },
+  high: { key: "priority.high", bgClass: "bg-red-100", textClass: "text-red-700" },
+  medium: { key: "priority.medium", bgClass: "bg-amber-100", textClass: "text-amber-700" },
+  low: { key: "priority.low", bgClass: "bg-emerald-100", textClass: "text-emerald-700" },
+  archive: { key: "priority.archive", bgClass: "bg-gray-100", textClass: "text-gray-700" },
+  unassigned: { key: "priority.unassigned", bgClass: "bg-slate-100", textClass: "text-slate-600" },
 };
 
 const categoryIcons = {
@@ -36,6 +37,7 @@ export function EmailCard({ email, isSelected, onSelect }: EmailCardProps) {
   const [isDragging, setIsDragging] = useState(false);
   const updatePriority = useUpdateEmailPriority();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const [{ opacity, isDrag }, drag] = useDrag(() => ({
     type: ItemTypes.EMAIL,
@@ -57,8 +59,8 @@ export function EmailCard({ email, isSelected, onSelect }: EmailCardProps) {
     }, {
       onSuccess: () => {
         toast({
-          title: "Priority Updated",
-          description: `Email priority set to ${priorityConfig[priority].label.toLowerCase()}`,
+          title: t('messages.priorityUpdated'),
+          description: t('messages.emailPrioritySet', { priority: t(priorityConfig[priority].key).toLowerCase() }),
         });
       },
     });
@@ -68,10 +70,10 @@ export function EmailCard({ email, isSelected, onSelect }: EmailCardProps) {
     const now = new Date();
     const diffInHours = Math.floor((now.getTime() - new Date(date).getTime()) / (1000 * 60 * 60));
     
-    if (diffInHours < 1) return "Less than an hour ago";
-    if (diffInHours < 24) return `${diffInHours} hours ago`;
-    if (diffInHours < 48) return "1 day ago";
-    return `${Math.floor(diffInHours / 24)} days ago`;
+    if (diffInHours < 1) return t('email.timeAgo.lessThanHour');
+    if (diffInHours < 24) return t('email.timeAgo.hoursAgo', { count: diffInHours });
+    if (diffInHours < 48) return t('email.timeAgo.oneDayAgo');
+    return t('email.timeAgo.daysAgo', { count: Math.floor(diffInHours / 24) });
   };
 
   const categoryConfig = categoryIcons[email.category as keyof typeof categoryIcons] || categoryIcons.Technology;
@@ -105,7 +107,7 @@ export function EmailCard({ email, isSelected, onSelect }: EmailCardProps) {
                   {email.sender}
                 </h3>
                 <Badge className={cn("text-xs", priorityInfo.bgClass, priorityInfo.textClass)}>
-                  {priorityInfo.label}
+                  {t(priorityInfo.key)}
                 </Badge>
               </div>
               <span className="text-sm text-slate-500" data-testid={`text-date-${email.id}`}>
@@ -126,7 +128,7 @@ export function EmailCard({ email, isSelected, onSelect }: EmailCardProps) {
                   <CategoryIcon className="w-3 h-3 mr-1" />
                   {email.category}
                 </Badge>
-                <span className="text-xs text-slate-500">{email.readTime} min read</span>
+                <span className="text-xs text-slate-500">{t('email.readTime', { time: email.readTime })}</span>
               </div>
               
               {/* Quick Priority Buttons */}

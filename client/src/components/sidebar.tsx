@@ -5,7 +5,9 @@ import { useDrop } from "react-dnd";
 import { ItemTypes, type DragItem, type Priority } from "@/types/dnd";
 import { useUpdateEmailPriority } from "@/hooks/use-emails";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "./language-switcher";
 
 interface PriorityZoneProps {
   priority: Priority;
@@ -19,6 +21,7 @@ interface PriorityZoneProps {
 function PriorityZone({ priority, title, description, count, colorClasses, countClasses }: PriorityZoneProps) {
   const updatePriority = useUpdateEmailPriority();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const [{ isOver }, drop] = useDrop({
     accept: ItemTypes.EMAIL,
@@ -29,8 +32,8 @@ function PriorityZone({ priority, title, description, count, colorClasses, count
       }, {
         onSuccess: () => {
           toast({
-            title: "Priority Updated",
-            description: `Email moved to ${title}`,
+            title: t('messages.priorityUpdated'),
+            description: t('messages.emailMoved', { category: title }),
           });
         },
       });
@@ -71,6 +74,8 @@ interface SidebarProps {
 }
 
 export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onBulkArchive }: SidebarProps) {
+  const { t } = useTranslation();
+  
   const priorityCounts = {
     high: emails.filter(email => email.priority === 'high').length,
     medium: emails.filter(email => email.priority === 'medium').length,
@@ -87,21 +92,21 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
             <Mail className="text-white w-4 h-4" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-slate-900">Newsletter Organizer</h1>
-            <p className="text-xs text-slate-500">Priority Management</p>
+            <h1 className="text-lg font-semibold text-slate-900">{t('app.title')}</h1>
+            <p className="text-xs text-slate-500">{t('app.subtitle')}</p>
           </div>
         </div>
       </div>
 
       {/* Priority Categories */}
       <div className="flex-1 p-4">
-        <h3 className="text-sm font-medium text-slate-900 mb-3">Priority Categories</h3>
+        <h3 className="text-sm font-medium text-slate-900 mb-3">{t('priority.categories')}</h3>
         
         <div className="space-y-2">
           <PriorityZone
             priority="high"
-            title="High Priority"
-            description="Urgent newsletters requiring immediate attention"
+            title={t('priority.high')}
+            description={t('priority.highDesc')}
             count={priorityCounts.high}
             colorClasses="border-red-200 bg-red-50 text-red-700"
             countClasses="bg-red-100 text-red-600"
@@ -109,8 +114,8 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
           
           <PriorityZone
             priority="medium"
-            title="Medium Priority"
-            description="Important but not time-sensitive"
+            title={t('priority.medium')}
+            description={t('priority.mediumDesc')}
             count={priorityCounts.medium}
             colorClasses="border-amber-200 bg-amber-50 text-amber-700"
             countClasses="bg-amber-100 text-amber-600"
@@ -118,8 +123,8 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
           
           <PriorityZone
             priority="low"
-            title="Low Priority"
-            description="General updates and non-critical content"
+            title={t('priority.low')}
+            description={t('priority.lowDesc')}
             count={priorityCounts.low}
             colorClasses="border-emerald-200 bg-emerald-50 text-emerald-700"
             countClasses="bg-emerald-100 text-emerald-600"
@@ -127,8 +132,8 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
           
           <PriorityZone
             priority="archive"
-            title="Archive"
-            description="Completed or outdated newsletters"
+            title={t('priority.archive')}
+            description={t('priority.archiveDesc')}
             count={priorityCounts.archive}
             colorClasses="border-gray-200 bg-gray-50 text-gray-700"
             countClasses="bg-gray-100 text-gray-600"
@@ -138,7 +143,7 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
 
       {/* Quick Actions */}
       <div className="p-4 border-t border-slate-200">
-        <h4 className="text-sm font-medium text-slate-900 mb-3">Quick Actions</h4>
+        <h4 className="text-sm font-medium text-slate-900 mb-3">{t('actions.quickActions')}</h4>
         <div className="space-y-2">
           <Button
             variant="ghost"
@@ -147,7 +152,7 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
             data-testid="button-select-all"
           >
             <CheckSquare className="w-4 h-4 mr-2" />
-            Select All
+            {t('actions.selectAll')}
           </Button>
           <Button
             variant="ghost"
@@ -157,7 +162,7 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
             data-testid="button-mark-read"
           >
             <MailOpen className="w-4 h-4 mr-2" />
-            Mark as Read
+            {t('actions.markAsRead')}
           </Button>
           <Button
             variant="ghost"
@@ -167,8 +172,13 @@ export function Sidebar({ emails, selectedEmails, onSelectAll, onMarkAsRead, onB
             data-testid="button-bulk-archive"
           >
             <Archive className="w-4 h-4 mr-2" />
-            Bulk Archive
+            {t('actions.bulkArchive')}
           </Button>
+        </div>
+        
+        {/* Language Switcher */}
+        <div className="mt-4 pt-4 border-t border-slate-200">
+          <LanguageSwitcher />
         </div>
       </div>
     </div>

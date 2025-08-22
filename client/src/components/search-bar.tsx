@@ -1,5 +1,6 @@
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 
 interface SearchBarProps {
@@ -21,13 +22,15 @@ export function SearchBar({
   onDateFilterChange,
   totalEmails,
 }: SearchBarProps) {
+  const { t } = useTranslation();
+  
   return (
     <div className="bg-white border-b border-slate-200 p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <h2 className="text-xl font-semibold text-slate-900">Inbox</h2>
+          <h2 className="text-xl font-semibold text-slate-900">{t('navigation.inbox')}</h2>
           <span className="text-sm text-slate-500" data-testid="text-total-emails">
-            {totalEmails} emails
+            {t('navigation.totalEmails', { count: totalEmails })}
           </span>
         </div>
         
@@ -35,7 +38,7 @@ export function SearchBar({
           <div className="relative">
             <Input
               type="text"
-              placeholder="Search emails..."
+              placeholder={t('search.placeholder')}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-64 pl-10 pr-4"
@@ -46,26 +49,26 @@ export function SearchBar({
           
           <Select value={priorityFilter} onValueChange={onPriorityFilterChange}>
             <SelectTrigger className="w-[180px]" data-testid="select-priority-filter">
-              <SelectValue placeholder="All Priorities" />
+              <SelectValue placeholder={t('search.allPriorities')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Priorities</SelectItem>
-              <SelectItem value="high">High Priority</SelectItem>
-              <SelectItem value="medium">Medium Priority</SelectItem>
-              <SelectItem value="low">Low Priority</SelectItem>
-              <SelectItem value="unassigned">Unassigned</SelectItem>
+              <SelectItem value="all">{t('search.allPriorities')}</SelectItem>
+              <SelectItem value="high">{t('priority.high')}</SelectItem>
+              <SelectItem value="medium">{t('priority.medium')}</SelectItem>
+              <SelectItem value="low">{t('priority.low')}</SelectItem>
+              <SelectItem value="unassigned">{t('priority.unassigned')}</SelectItem>
             </SelectContent>
           </Select>
 
           <Select value={dateFilter} onValueChange={onDateFilterChange}>
             <SelectTrigger className="w-[150px]" data-testid="select-date-filter">
-              <SelectValue placeholder="All Dates" />
+              <SelectValue placeholder={t('search.allDates')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Dates</SelectItem>
-              <SelectItem value="today">Today</SelectItem>
-              <SelectItem value="week">This Week</SelectItem>
-              <SelectItem value="month">This Month</SelectItem>
+              <SelectItem value="all">{t('search.allDates')}</SelectItem>
+              <SelectItem value="today">{t('search.today')}</SelectItem>
+              <SelectItem value="week">{t('search.thisWeek')}</SelectItem>
+              <SelectItem value="month">{t('search.thisMonth')}</SelectItem>
             </SelectContent>
           </Select>
         </div>

@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { EmailCard } from "./email-card";
+import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import type { Email } from "@shared/schema";
 
@@ -24,6 +25,7 @@ export function EmailList({
   dateFilter,
 }: EmailListProps) {
   const [displayCount, setDisplayCount] = useState(10);
+  const { t } = useTranslation();
 
   const filteredEmails = useMemo(() => {
     let filtered = [...emails];
@@ -88,7 +90,7 @@ export function EmailList({
       <div className="flex-1 flex items-center justify-center">
         <div className="flex items-center space-x-2 text-slate-600">
           <Loader2 className="w-4 h-4 animate-spin" />
-          <span>Loading emails...</span>
+          <span>{t('messages.loading')}</span>
         </div>
       </div>
     );
@@ -98,11 +100,11 @@ export function EmailList({
     return (
       <div className="flex-1 flex items-center justify-center">
         <div className="text-center text-slate-600">
-          <p className="text-lg font-medium mb-2">No emails found</p>
+          <p className="text-lg font-medium mb-2">{t('messages.noEmails')}</p>
           <p className="text-sm">
             {searchQuery || priorityFilter !== "all" || dateFilter !== "all"
-              ? "Try adjusting your search or filters"
-              : "Your inbox is empty"}
+              ? t('messages.noEmailsDesc')
+              : t('messages.emptyInbox')}
           </p>
         </div>
       </div>
@@ -130,7 +132,7 @@ export function EmailList({
             className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-50"
             data-testid="button-load-more"
           >
-            Load More Emails ({filteredEmails.length - displayCount} remaining)
+            {t('actions.loadMore', { count: filteredEmails.length - displayCount })}
           </Button>
         </div>
       )}
